@@ -16,9 +16,9 @@ Microblog inspirado no [Twitter](https://twitter.com/) para o minicurso de Flutt
 
 ## Stack
 
-- [Flutter](https://flutter.dev/)
-- [Dart](https://dart.dev/)
+- [Flutter](https://flutter.dev/) (Dart 3)
 - [dio](https://pub.dev/packages/dio) (requisições HTTP)
+- [very_good_analysis](https://pub.dev/packages/very_good_analysis) (lints)
 
 ## Como rodar
 
@@ -27,7 +27,11 @@ flutter pub get
 flutter run
 ```
 
-> Projeto de 2020, escrito para Dart 2. Para rodar com o Flutter atual, atualize o constraint do SDK no `pubspec.yaml`.
+## Testes
+
+```sh
+flutter test
+```
 
 ## Referências
 
