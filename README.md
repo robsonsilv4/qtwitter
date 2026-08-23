@@ -1,6 +1,6 @@
 # QTwitter
 
-Microblog inspirado no [Twitter](https://twitter.com/) para o minicurso de Flutter na UFC.
+Microblog inspirado no [Twitter](https://twitter.com/), criado para o minicurso de Flutter que ministrei na UFC.
 
 ### O que o minicurso aborda:
 
