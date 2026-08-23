@@ -1,12 +1,16 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import 'ui/pages/home_page.dart';
+import 'package:qtwitter/data/repositories/post_repository.dart';
+import 'package:qtwitter/ui/pages/home_page.dart';
 
 void main() {
-  runApp(App());
+  runApp(const App());
 }
 
 class App extends StatelessWidget {
+  const App({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -15,8 +19,14 @@ class App extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.orange,
         brightness: Brightness.light,
+        useMaterial3: true,
       ),
-      home: HomePage(),
+      home: HomePage(
+        postRepository: PostRepository(
+          url: 'https://jsonplaceholder.typicode.com/posts',
+          client: Dio(),
+        ),
+      ),
     );
   }
 }
