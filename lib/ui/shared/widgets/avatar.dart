@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
 class Avatar extends StatelessWidget {
+  const Avatar({required this.url, super.key, this.size = 20.0});
   final String url;
   final double size;
-
-  Avatar({@required this.url, this.size = 20.0});
 
   @override
   Widget build(BuildContext context) {

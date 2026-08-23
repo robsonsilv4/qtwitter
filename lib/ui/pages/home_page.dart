@@ -1,52 +1,53 @@
 import 'dart:math';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import '../../data/models/post_model.dart';
-import '../../data/repositories/post_repository.dart';
-import '../shared/widgets/avatar.dart';
+import 'package:qtwitter/data/models/post_model.dart';
+import 'package:qtwitter/data/repositories/post_repository.dart';
+import 'package:qtwitter/ui/shared/widgets/avatar.dart';
 
 int generateNumber(int range) {
   return Random().nextInt(range);
 }
 
 class HomePage extends StatelessWidget {
-  final postRepository = PostRepository(
-    url: 'https://jsonplaceholder.typicode.com/posts',
-    client: Dio(),
-  );
+  const HomePage({
+    required this.postRepository,
+    super.key,
+  });
+
+  final IPostRepository postRepository;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _appBar(context: context),
-      body: _body(),
+      body: _postList(),
     );
   }
 
-  Widget _appBar({@required BuildContext context}) {
+  AppBar _appBar({required BuildContext context}) {
     return AppBar(
       backgroundColor: Theme.of(context).brightness == Brightness.light
           ? Colors.white
           : Theme.of(context).primaryColor,
-      elevation: 1.0,
-      leading: Padding(
-        padding: const EdgeInsets.all(10.0),
+      elevation: 1,
+      leading: const Padding(
+        padding: EdgeInsets.all(10),
         child: Avatar(url: 'https://picsum.photos/200'),
       ),
-      title: Text(
-        'Página Incial',
+      title: const Text(
+        'Página Inicial',
         style: TextStyle(
           fontWeight: FontWeight.bold,
           fontSize: 18,
         ),
       ),
-      actions: <Widget>[
+      actions: const <Widget>[
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10.0,
-            vertical: 8.0,
+          padding: EdgeInsets.symmetric(
+            horizontal: 10,
+            vertical: 8,
           ),
           child: Icon(
             Icons.info,
@@ -57,21 +58,15 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _body() {
-    return Container(
-      child: _postList(),
-    );
-  }
-
   Widget _postList() {
     return FutureBuilder(
       future: postRepository.fetchPosts(),
       builder: (context, snapshot) {
         if (snapshot.hasData) {
-          final List<Post> posts = snapshot.data;
+          final posts = snapshot.data!;
 
           return ListView.builder(
-            itemCount: 10,
+            itemCount: min(posts.length, 10),
             itemBuilder: (context, index) {
               return _postItem(
                 context: context,
@@ -81,27 +76,27 @@ class HomePage extends StatelessWidget {
           );
         }
 
-        return Center(
+        return const Center(
           child: CircularProgressIndicator(),
         );
       },
     );
   }
 
-  Padding _postItem({@required BuildContext context, Post post}) {
+  Padding _postItem({required BuildContext context, required Post post}) {
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: 8.0,
-        vertical: 4.0,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 8,
+        vertical: 4,
       ),
       child: Card(
         child: Container(
-          padding: EdgeInsets.all(10.0),
+          padding: const EdgeInsets.all(10),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Avatar(url: 'https://picsum.photos/seed/picsum/200'),
-              SizedBox(width: 8.0),
+              const Avatar(url: 'https://picsum.photos/seed/picsum/200'),
+              const SizedBox(width: 8),
               Flexible(
                 child: Column(
                   children: <Widget>[
@@ -109,7 +104,7 @@ class HomePage extends StatelessWidget {
                     _icons(),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -117,7 +112,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _texts({@required BuildContext context, Post post}) {
+  Widget _texts({required BuildContext context, required Post post}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -128,19 +123,19 @@ class HomePage extends StatelessWidget {
                 post.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
-            SizedBox(width: 5.0),
+            const SizedBox(width: 5),
             Text(
               '@${post.title.substring(0, 10)}',
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.grey,
                 // fontSize: 12.0,
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5.0),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 5),
               child: Text(
                 '-',
                 style: TextStyle(
@@ -151,7 +146,7 @@ class HomePage extends StatelessWidget {
             ),
             Text(
               '${generateNumber(59)} minutos',
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.grey,
                 // fontSize: 12.0,
               ),
@@ -159,10 +154,10 @@ class HomePage extends StatelessWidget {
           ],
         ),
         Container(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           child: Text(
             post.body,
-            style: TextStyle(fontSize: 12.0),
+            style: const TextStyle(fontSize: 12),
             textAlign: TextAlign.start,
             maxLines: 4,
             softWrap: true,
@@ -179,62 +174,62 @@ class HomePage extends StatelessWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
-            Icon(Icons.chat, size: 16, color: Colors.grey),
-            SizedBox(
-              width: 5.0,
+            const Icon(Icons.chat, size: 16, color: Colors.grey),
+            const SizedBox(
+              width: 5,
             ),
             Text(
               generateNumber(100).toString(),
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.grey,
-                fontSize: 12.0,
+                fontSize: 12,
               ),
-            )
+            ),
           ],
         ),
         Row(
           children: <Widget>[
-            Icon(Icons.repeat, size: 16, color: Colors.grey),
-            SizedBox(
-              width: 5.0,
+            const Icon(Icons.repeat, size: 16, color: Colors.grey),
+            const SizedBox(
+              width: 5,
             ),
             Text(
               generateNumber(100).toString(),
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.grey,
-                fontSize: 12.0,
+                fontSize: 12,
               ),
-            )
+            ),
           ],
         ),
         Row(
           children: <Widget>[
-            Icon(Icons.favorite, size: 16, color: Colors.grey),
-            SizedBox(
-              width: 5.0,
+            const Icon(Icons.favorite, size: 16, color: Colors.grey),
+            const SizedBox(
+              width: 5,
             ),
             Text(
               generateNumber(100).toString(),
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.grey,
-                fontSize: 12.0,
+                fontSize: 12,
               ),
-            )
+            ),
           ],
         ),
         Row(
           children: <Widget>[
-            Icon(Icons.share, size: 16, color: Colors.grey),
-            SizedBox(
-              width: 5.0,
+            const Icon(Icons.share, size: 16, color: Colors.grey),
+            const SizedBox(
+              width: 5,
             ),
             Text(
               generateNumber(100).toString(),
-              style: TextStyle(
+              style: const TextStyle(
                 color: Colors.grey,
-                fontSize: 12.0,
+                fontSize: 12,
               ),
-            )
+            ),
           ],
         ),
       ],

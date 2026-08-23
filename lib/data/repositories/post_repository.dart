@@ -1,37 +1,35 @@
 import 'package:dio/dio.dart';
-import 'package:meta/meta.dart';
 
-import '../models/post_model.dart';
+import 'package:qtwitter/data/models/post_model.dart';
 
 abstract class IPostRepository {
   Future<List<Post>> fetchPosts();
 }
 
 class PostRepository extends IPostRepository {
+  PostRepository({
+    required this.url,
+    required this.client,
+  });
+
   final String url;
   final Dio client;
 
-  PostRepository({
-    @required this.url,
-    @required this.client,
-  });
-
   @override
   Future<List<Post>> fetchPosts() async {
-    final List<Post> posts = [];
+    final posts = <Post>[];
 
     try {
-      final response = await client.get(url);
+      final response = await client.get<List<dynamic>>(url);
 
-      response.data.forEach(
-        (post) => posts.add(
-          Post.fromJson(post),
+      posts.addAll(
+        response.data!.map(
+          (post) => Post.fromJson(post as Map<String, dynamic>),
         ),
       );
 
       return posts;
-    } catch (error) {
-      print(error.toString());
+    } on Exception catch (_) {
       return posts;
     }
   }
